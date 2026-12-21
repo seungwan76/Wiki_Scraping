@@ -1,0 +1,49 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+dist-ssr/
+
+# Rust / Tauri build artifacts & Windows binaries
+target/
+release/
+debug/
+bundle/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.exe
+*.msi
+*.dll
+*.pdb
+*.lib
+*.exp
+*.wixobj
+*.wixpdb
+
+# Exported wiki data
+exported_wiki/
+*.zip
+wiki_data.json
+wiki_data.js
+default_wiki_data.js
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
