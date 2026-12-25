@@ -10,12 +10,18 @@ description: >-
 
 ## 실행 단계
 
-1. **상태 및 원격 확인**
+1. **Git 저장소, 현재 브랜치 및 원격 확인**
+   워크스페이스 루트가 Git 저장소가 아니라면 `Wiki_Scraping/` 등 하위 프로젝트 폴더에 `.git`이 있는지 확인한 뒤 해당 경로에서 실행합니다.
    ```powershell
-   git status -s
+   git rev-parse --show-toplevel
    git branch --show-current
+   git status --short --branch
    git remote -v
    ```
+   - 현재 프로젝트에 Git 저장소가 없으면 중단하고 사용자에게 알립니다.
+   - `git branch --show-current` 출력을 `<현재_브랜치>`로 사용합니다. 결과가 비어 있으면(detached `HEAD`) 중단하고 어느 브랜치로 push할지 사용자에게 확인합니다.
+   - 필요 시 `git rev-parse --abbrev-ref --symbolic-full-name "@{u}"`로 upstream을 확인하여 `origin/<현재_브랜치>`와 다르면 먼저 사용자에게 확인합니다.
+   - 변경 사항과 미푸시 커밋(`ahead 0`)이 모두 없으면 사용자에게 알리고 중단합니다.
 2. **보안 점검 (필수)**
    - `.env`, API Key, `node_modules/`, `release/`, `target/`, `dist/`, `*.exe`, `*.msi` 등 `.gitignore` 대상 파일이 스테이징 목록에 포함되지 않았는지 확인합니다.
    - 만약 실수로 추적 중이라면 즉시 언스테이징(`git restore --staged <파일>`)하고 사용자에게 알립니다.

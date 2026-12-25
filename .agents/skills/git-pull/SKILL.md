@@ -10,12 +10,17 @@ description: >-
 
 ## 실행 단계
 
-1. **로컬 작업 트리 및 브랜치 확인**
+1. **Git 저장소, 현재 브랜치 및 원격 확인**
+   워크스페이스 루트가 Git 저장소가 아니라면 `Wiki_Scraping/` 등 하위 프로젝트 폴더에 `.git`이 있는지 확인한 뒤 해당 경로에서 실행합니다.
    ```powershell
-   git status -s
+   git rev-parse --show-toplevel
    git branch --show-current
+   git status --short --branch
    git remote -v
    ```
+   - 현재 프로젝트에 Git 저장소가 없으면 중단하고 사용자에게 알립니다.
+   - `git branch --show-current` 출력을 `<현재_브랜치>`로 사용합니다. 결과가 비어 있으면(detached `HEAD`) 중단하고 어느 브랜치를 pull할지 사용자에게 확인합니다.
+   - 필요 시 `git rev-parse --abbrev-ref --symbolic-full-name "@{u}"`로 upstream을 확인하여 `origin/<현재_브랜치>`와 다르면 먼저 사용자에게 확인합니다.
    - 커밋되지 않은 로컬 변경 사항이 있으면 덮어쓰기 위험이 있으므로 먼저 사용자에게 알리거나 `git stash` 여부를 확인합니다.
 2. **최신 변경 사항 가져오기**
    ```powershell
